@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khalid Riaz | Computational Physicist</title>
+<meta name="description" content="Khalid Riaz — computational materials physicist: DFT calculations, solar cell and photodetector modeling, molecular docking and dynamics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, expert, welcoming — a scientist who explains things well.
+IDEA: a conference lab poster; the hero is a solar cell's layer stack, the thing Khalid designs.
+PICTURE: an isometric perovskite cell catching sunlight, each layer labelled.
+COLOUR and TYPE: oxford blue band, white panels, magenta for results; Red Hat Display + Red Hat Text.
+LAYOUT: sticky nav, hero band, about, expertise, services, learn (tabbed explainers), publications, contact.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);--soft:light-dark(#f3f5fa,#0e1a3a);--ink:light-dark(#14203d,#e8ecf6);--mute:light-dark(#566079,#a7b1c9);
+--blue:#0b1f4b;--band:light-dark(#0b1f4b,#0a1736);--line:light-dark(#dde2ee,#22305a);--mag:#e0115f;--magsoft:light-dark(#fde7ef,#3a1027);--card:light-dark(#ffffff,#0c1734);--link:light-dark(#1b3f9a,#9db8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ray{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,42px);font-weight:800;margin-bottom:12px}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 12px}
+a{color:var(--link)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.lead{font-size:18px;color:var(--mute);max-width:66ch;margin-bottom:28px}
+.soft{background:var(--soft)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
+.brand{flex:none;font:800 19px "Red Hat Display",sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--mag)}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+.links a:hover,.links a:focus-visible{background:var(--soft)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid transparent;font-size:15.5px;white-space:nowrap;cursor:pointer;font-family:inherit}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.pri{background:var(--mag);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.out{border-color:currentColor;color:inherit;background:transparent}
+.btn.ghost{background:var(--soft);color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,.links a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+/* hero */
+.hero{background:var(--band);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,60px);font-weight:800;line-height:1.03;margin-bottom:16px}
+.hero .role{font-size:19px;color:#c9d4f2;margin-bottom:24px;max-width:46ch}
+.hero .role b{color:#fff;font-weight:600}
+.hero .btn.out{color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:22px 34px;margin-top:30px;padding-top:22px;border-top:1px solid #ffffff2e}
+.facts div{font-size:14px;color:#b5c2e6}
+.facts b{display:block;font:800 28px "Red Hat Display",sans-serif;color:#fff}
+.hero svg{width:100%;height:auto;display:block}
+.ray{stroke-dasharray:6 10;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.mono{width:96px;height:96px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 34px "Red Hat Display",sans-serif;margin-bottom:18px;border:4px solid var(--magsoft)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 22px 22px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--mag)}
+.tl .when{font-size:14px;color:var(--mute);font-weight:600}
+.tl h3{font-size:18px;margin:2px 0 3px}
+.tl p{font-size:15px;color:var(--mute);margin:0}
+.sub{font:700 15px "Red Hat Display",sans-serif;color:var(--mag);margin:0 0 14px}
+/* expertise */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--mute);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chips span{font-size:13.5px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+/* services */
+.svc{display:flex;flex-direction:column}
+.svc ul{padding-left:19px;margin:6px 0 18px;color:var(--mute);font-size:15px}
+.svc ul li{margin-bottom:4px}
+.price{display:flex;align-items:baseline;gap:8px;margin:auto 0 14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.price b{font:800 26px "Red Hat Display",sans-serif;color:var(--ink)}
+.badge{display:inline-block;font-size:13px;font-weight:600;color:var(--mag);background:var(--magsoft);padding:4px 10px;border-radius:99px;margin-bottom:12px}
+/* learn */
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:22px;padding-bottom:4px}
+.tab{flex:none;min-height:46px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Red Hat Text",sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,36px)}
+.panel[hidden]{display:none}
+.panel svg{width:100%;height:auto;display:block}
+.panel h3{font-size:25px;margin-bottom:12px}
+.panel p{font-size:16px}
+.take{background:var(--magsoft);border-radius:10px;padding:12px 16px;font-size:15px;margin-top:14px}
+.take b{color:var(--mag)}
+.lab{font:600 13px "Red Hat Text",sans-serif;fill:var(--ink)}
+.labm{font:500 12px "Red Hat Text",sans-serif;fill:var(--mute)}
+/* band gap tool */
+.tool{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:16px}
+.tool label{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tool input[type=range]{width:100%;height:44px;accent-color:var(--mag)}
+.spec{position:relative;height:34px;border-radius:8px;background:linear-gradient(90deg,#5b2a86 0%,#6a3cc9 5%,#3a5bd9 13%,#1f9bd1 18%,#2fb36a 23%,#e8d83a 28%,#f28a2e 33%,#d7262e 38%,#8a1a1a 45%,#4a1717 60%,#2a1616 100%)}
+.spec .off{position:absolute;top:0;right:0;bottom:0;background:repeating-linear-gradient(45deg,#9aa3b8 0 6px,#c3c9d6 6px 12px);border-radius:0 8px 8px 0;opacity:.92}
+.spec .cut{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.out{font-size:15px;margin-top:10px}
+.out b{color:var(--mag);white-space:nowrap}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pre button{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:600 13.5px "Red Hat Text",sans-serif;cursor:pointer}
+/* publications */
+.pubs{list-style:none;margin:0;padding:0;counter-reset:p}
+.pubs li{counter-increment:p;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.pubs li::before{content:counter(p);font:800 22px "Red Hat Display",sans-serif;color:var(--mag);grid-row:span 2}
+.pubs .t{font-weight:600;font-size:16.5px;line-height:1.4}
+.pubs .m{font-size:14.5px;color:var(--mute)}
+.pubs .m i{color:var(--ink);font-style:normal;font-weight:600}
+.rev{display:inline-block;font-size:12.5px;font-weight:700;background:var(--magsoft);color:var(--mag);padding:2px 8px;border-radius:6px;margin-left:6px}
+.me{font-weight:700;color:var(--ink)}
+/* contact */
+.contact{background:var(--band);color:#fff}
+.contact .lead{color:#c9d4f2}
+.contact .btn.ghost{background:#ffffff14;color:#fff;border-color:#ffffff33}
+.contact .btn.ghost:hover{background:#ffffff26}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:8px}
+.cgrid .btn{justify-content:flex-start;white-space:normal;min-height:58px}
+.cgrid small{display:block;font-weight:400;font-size:13px;color:#b5c2e6}
+footer{background:#06122e;color:#94a3c8;font-size:14px;text-align:center;padding:22px 16px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 6px 20px #0004}
+.wa svg{width:30px;height:30px;fill:#fff}
+@media(max-width:860px){.hero .wrap,.about,.panel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links a{padding:10px 8px;font-size:14px}.brand{font-size:17px}.facts b{font-size:24px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#home">Khalid <span>Riaz</span></a>
+    <div class="links">
+      <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#services">Services</a><a href="#learn">Learn</a><a href="#publications">Publications</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="home">
+  <div class="wrap">
+    <div>
+      <h1>Khalid Riaz</h1>
+      <p class="role"><b>Computational materials physicist</b> at the University of Sargodha. I use quantum simulations and device models to design better materials for solar cells, photodetectors and clean energy.</p>
+      <div class="row">
+        <a class="btn pri" href="#services">See my services</a>
+        <a class="btn out" href="#learn">Learn the science</a>
+      </div>
+      <div class="facts">
+        <div><b>9</b>published papers</div>
+        <div><b>2</b>under review</div>
+        <div><b>5.0 ★</b>Fiverr rating</div>
+        <div><b>12</b>orders completed</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 560 360" role="img" aria-labelledby="heroT">
+      <title id="heroT">Layer stack of a perovskite solar cell catching sunlight</title>
+      <defs>
+        <linearGradient id="gSun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#ffd25e"/></linearGradient>
+        <linearGradient id="gAbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0115f"/><stop offset="1" stop-color="#8e0b3d"/></linearGradient>
+      </defs>
+      <circle cx="58" cy="44" r="30" fill="url(#gSun)"/>
+      <circle cx="58" cy="44" r="42" fill="none" stroke="#ffd25e" stroke-opacity=".35" stroke-width="2"/>
+      <g stroke="#ffe08a" stroke-width="3" stroke-linecap="round" fill="none">
+        <path class="ray" d="M92 66 L170 98"/><path class="ray" d="M96 50 L240 92"/><path class="ray" d="M92 34 L310 88"/>
+      </g>
+      <!-- top face -->
+      <polygon points="60,110 330,110 400,70 130,70" fill="#dbe9ff" opacity=".9"/>
+      <!-- layers: front + side -->
+      <g>
+        <rect x="60" y="110" width="270" height="36" fill="#b9d3f5"/><polygon points="330,110 400,70 400,106 330,146" fill="#8fb2e3"/>
+        <rect x="60" y="146" width="270" height="16" fill="#7ea6dc"/><polygon points="330,146 400,106 400,122 330,162" fill="#5f88c4"/>
+        <rect x="60" y="162" width="270" height="80" fill="url(#gAbs)"/><polygon points="330,162 400,122 400,202 330,242" fill="#9c0d45"/>
+        <rect x="60" y="242" width="270" height="24" fill="#3b4f86"/><polygon points="330,242 400,202 400,226 330,266" fill="#2c3d6d"/>
+        <rect x="60" y="266" width="270" height="24" fill="#c4cad6"/><polygon points="330,266 400,226 400,250 330,290" fill="#9aa2b3"/>
+      </g>
+      <!-- shadow -->
+      <ellipse cx="230" cy="312" rx="190" ry="14" fill="#000" opacity=".22"/>
+      <!-- electron hole pair -->
+      <g font-family="Red Hat Display, system-ui, sans-serif" font-weight="800" font-size="18" text-anchor="middle">
+        <circle cx="160" cy="190" r="14" fill="#fff"/><text x="160" y="196" fill="#0b1f4b">−</text>
+        <circle cx="230" cy="216" r="14" fill="none" stroke="#fff" stroke-width="3"/><text x="230" y="222" fill="#fff">+</text>
+      </g>
+      <path d="M146 182 L104 150" stroke="#fff" stroke-width="2" marker-end="url(#ar)"/>
+      <path d="M244 224 L286 252" stroke="#fff" stroke-width="2" marker-end="url(#ar)"/>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+      <!-- labels -->
+      <g font-family="Red Hat Text, system-ui, sans-serif" font-size="14" fill="#e6ecfb" font-weight="500">
+        <line x1="404" y1="88" x2="418" y2="88" stroke="#ffffff66"/><text x="424" y="93">Glass</text>
+        <line x1="404" y1="114" x2="418" y2="114" stroke="#ffffff66"/><text x="424" y="119">FTO contact</text>
+        <line x1="404" y1="162" x2="418" y2="162" stroke="#ffffff66"/><text x="424" y="160" font-weight="700" fill="#fff">CsPbI₃</text><text x="424" y="177">absorber</text>
+        <line x1="404" y1="214" x2="418" y2="214" stroke="#ffffff66"/><text x="424" y="219">Back surface field</text>
+        <line x1="404" y1="238" x2="418" y2="238" stroke="#ffffff66"/><text x="424" y="243">Back reflector</text>
+      </g>
+      <text x="60" y="346" font-family="Red Hat Text, system-ui, sans-serif" font-size="13" fill="#b5c2e6">ETL-free cell design from my MPhil thesis</text>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <div class="mono" aria-hidden="true">KR</div>
+      <h2>About me</h2>
+      <p>I am an MPhil physicist and research assistant in the Department of Physics, University of Sargodha, Pakistan. My work combines <b>first-principles (DFT) calculations</b> of new materials with <b>numerical modeling of solar cells and photodetectors</b>, so a material can be followed all the way from its crystal structure to the device it powers.</p>
+      <p>My research has appeared in journals from Elsevier, ACS and Optica, covering perovskite and chalcopyrite solar cells, scintillators, photodetectors and photocatalysts for CO₂ reduction. I want to bridge computational design and experimental fabrication to build the next generation of renewable energy technology.</p>
+      <p>Before research I taught physics at intermediate and bachelor level, which is why I enjoy explaining difficult ideas simply. The <a href="#learn">Learn</a> section below is for anyone curious about this science.</p>
+      <div class="row" style="margin-top:18px">
+        <a class="btn ghost" href="https://scholar.google.com/citations?user=LUexkw0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/khalidriaz69" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div>
+      <p class="sub">Education</p>
+      <ul class="tl">
+        <li><div class="when">2022 – 2024 · CGPA 3.50 / 4.00</div><h3>MPhil Physics, University of Sargodha</h3><p>Thesis: Design and optimization of an ETL-free CsPbI₃ perovskite solar cell with back surface field and back reflector layers, a computational modelling approach.</p></li>
+        <li><div class="when">2018 – 2020 · CGPA 3.48 / 4.00</div><h3>MSc Physics, University of Sargodha</h3></li>
+        <li><div class="when">2016 – 2018 · 655 / 800</div><h3>BSc Physics, University of Sargodha</h3></li>
+      </ul>
+      <p class="sub" style="margin-top:8px">Experience</p>
+      <ul class="tl">
+        <li><div class="when">Dec 2024 – present</div><h3>Research Assistant, Dept. of Physics, University of Sargodha</h3><p>First-principles analysis of new materials, device design and simulation.</p></li>
+        <li><div class="when">2021 – 2022</div><h3>Physics Lecturer</h3><p>The Reader College Kotmoman, and Govt. Associate College Miani (Government of Punjab).</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="expertise">
+  <div class="wrap">
+    <h2>What I work on</h2>
+    <p class="lead">Three connected skill sets, from the atom to the device.</p>
+    <div class="grid3">
+      <div class="card"><h3>Density functional theory</h3><p>Quantum-mechanical calculations of structural, electronic, optical, elastic, magnetic, thermodynamic, thermoelectric and electrochemical properties of materials for energy storage, conversion and CO₂ reduction.</p><div class="chips"><span>VASP</span><span>CASTEP</span><span>DMol³</span><span>VESTA</span></div></div>
+      <div class="card"><h3>Device modeling</h3><p>Simulation of thin-film solar cells (silicon, organic, inorganic and hybrid perovskites, chalcogenides, anti-perovskites) and photodetectors: band alignment, thickness and doping optimization, J–V, C–V and quantum efficiency.</p><div class="chips"><span>SCAPS-1D</span><span>COMSOL</span><span>ZSimpWin (EIS)</span></div></div>
+      <div class="card"><h3>Molecular docking &amp; dynamics</h3><p>Protein–ligand docking, binding affinity and interaction analysis, followed by molecular dynamics to test complex stability (RMSD, RMSF, radius of gyration, hydrogen bonds).</p><div class="chips"><span>AutoDock Vina</span><span>GROMACS</span><span>PyMOL</span><span>Discovery Studio</span></div></div>
+    </div>
+    <div class="chips" style="margin-top:22px"><span>LaTeX</span><span>Origin Pro</span><span>Matlab</span><span>Python</span><span>Publication-quality figures</span></div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>Services</h2>
+    <p class="lead">I work with students, researchers and companies worldwide through Fiverr. Message me first with your material or system, the properties you need and your research goal, and I'll recommend the right calculation.</p>
+    <div class="grid3">
+      <div class="card svc">
+        <span class="badge">Fiverr · 5.0 ★ (9 reviews)</span>
+        <h3>DFT calculations for materials research</h3>
+        <ul>
+          <li>Structural, electronic, optical, thermal and mechanical properties</li>
+          <li>Doping, photocatalysis and hydrogen evolution studies</li>
+          <li>Band structure, DOS and publication-quality figures</li>
+          <li>Results write-up with references</li>
+        </ul>
+        <div class="price"><b>$100</b> starting package · or $20/hour</div>
+        <a class="btn pri" href="https://www.fiverr.com/s/EmrWrX0" target="_blank" rel="noopener">Order on Fiverr</a>
+      </div>
+      <div class="card svc">
+        <span class="badge">Included in DFT gig</span>
+        <h3>Solar cell &amp; photodetector modeling</h3>
+        <ul>
+          <li>Multilayer device design and band-offset analysis</li>
+          <li>Thickness, doping and defect optimization</li>
+          <li>J–V, C–V and quantum efficiency curves</li>
+          <li>Responsivity and detectivity for photodetectors</li>
+        </ul>
+        <div class="price"><b>Custom</b> quote by project</div>
+        <a class="btn pri" href="https://www.fiverr.com/s/EmrWrX0" target="_blank" rel="noopener">Discuss on Fiverr</a>
+      </div>
+      <div class="card svc">
+        <span class="badge">Fiverr gig</span>
+        <h3>Molecular docking &amp; dynamics</h3>
+        <ul>
+          <li>Protein and ligand preparation, grid setup and docking</li>
+          <li>Binding affinity and 2D/3D interaction maps</li>
+          <li>MD simulation with RMSD, RMSF, Rg and H-bond analysis</li>
+          <li>Beginner-friendly explanation of results</li>
+        </ul>
+        <div class="price"><b>$100</b> starting package</div>
+        <a class="btn pri" href="https://www.fiverr.com/s/K3wNwX2" target="_blank" rel="noopener">Order on Fiverr</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="learn">
+  <div class="wrap">
+    <h2>Learn the science</h2>
+    <p class="lead">Short, plain-language guides to the methods I use, for students and anyone curious.</p>
+    <div class="tabs" role="tablist" aria-label="Topics">
+      <button class="tab" role="tab" id="t-sc" aria-controls="p-sc" aria-selected="true">How a solar cell works</button>
+      <button class="tab" role="tab" id="t-dft" aria-controls="p-dft" aria-selected="false">What is DFT?</button>
+      <button class="tab" role="tab" id="t-scaps" aria-controls="p-scaps" aria-selected="false">Simulating a device</button>
+      <button class="tab" role="tab" id="t-dock" aria-controls="p-dock" aria-selected="false">Docking &amp; dynamics</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-sc" aria-labelledby="t-sc">
+      <div>
+        <h3>How a solar cell turns light into electricity</h3>
+        <p>Light arrives as packets of energy called photons. Inside a semiconductor, electrons sit in a filled <b>valence band</b>, separated from an empty <b>conduction band</b> by an energy gap, the <b>band gap</b>.</p>
+        <p>A photon with more energy than the band gap lifts an electron across the gap, leaving behind a positive <b>hole</b>. Selective layers on each side pull electrons one way and holes the other, and that flow is the electric current.</p>
+        <p>Photons with less energy than the band gap pass straight through and are wasted. That is why choosing a material with the right band gap is the first step in designing any solar cell.</p>
+        <div class="take"><b>Key idea:</b> the band gap decides which colours of sunlight a material can use. Try it below.</div>
+      </div>
+      <div>
+        <svg viewBox="0 0 440 250" role="img" aria-label="Band diagram: a photon lifts an electron from the valence band to the conduction band, leaving a hole">
+          <rect x="30" y="30" width="380" height="46" rx="6" fill="#dbe6fb"/>
+          <rect x="30" y="170" width="380" height="46" rx="6" fill="#0b1f4b"/>
+          <text class="lab" x="40" y="22">Conduction band (empty)</text>
+          <text class="lab" x="40" y="236">Valence band (filled)</text>
+          <line x1="300" y1="80" x2="300" y2="166" stroke="#e0115f" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="310" y="128" font-family="Red Hat Display, system-ui, sans-serif" font-weight="700" font-size="15" fill="#e0115f">Band gap</text>
+          <text class="labm" x="310" y="145">E<tspan font-size="9" dy="3">g</tspan><tspan dy="-3"> in eV</tspan></text>
+          <path d="M60 120 q12 -16 24 0 t24 0 t24 0 t24 0" fill="none" stroke="#f2a20c" stroke-width="3"/>
+          <text class="labm" x="56" y="146">photon</text>
+          <path d="M190 182 C 190 140, 200 110, 200 84" fill="none" stroke="#e0115f" stroke-width="2.5" marker-end="url(#ar2)"/>
+          <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0115f"/></marker></defs>
+          <circle cx="200" cy="53" r="12" fill="#e0115f"/><text x="200" y="59" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">−</text>
+          <circle cx="190" cy="193" r="12" fill="#fff" stroke="#e0115f" stroke-width="3"/><text x="190" y="199" text-anchor="middle" fill="#e0115f" font-weight="800" font-size="16">+</text>
+          <text class="lab" x="218" y="58" style="fill:#0b1f4b">electron</text>
+          <text x="208" y="198" font-family="Red Hat Text, system-ui, sans-serif" font-size="13" font-weight="600" fill="#fff">hole</text>
+        </svg>
+        <div class="tool">
+          <label for="eg">Band gap <span id="egv">1.73 eV</span></label>
+          <input type="range" id="eg" min="0.9" max="3.2" step="0.01" value="1.73">
+          <div class="spec" aria-hidden="true"><div class="off" id="off"></div><div class="cut" id="cut"></div></div>
+          <div class="axis"><span>300 nm (UV)</span><span>visible</span><span>1300 nm (infrared)</span></div>
+          <p class="out" id="egout"></p>
+          <div class="pre">
+            <button data-e="1.04">CuInSe₂</button><button data-e="1.12">Silicon</button><button data-e="1.73">CsPbI₃</button><button data-e="2.7">g-C₃N₄</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-dft" aria-labelledby="t-dft" hidden>
+      <div>
+        <h3>Density functional theory, without the maths</h3>
+        <p>Every property of a material comes from how its electrons behave. Solving the exact quantum equations for billions of interacting electrons is impossible, even for a supercomputer.</p>
+        <p>DFT, developed by Walter Kohn and others (Nobel Prize in Chemistry, 1998), uses a shortcut: the energy of the system can be found from the <b>electron density</b>, a single 3D map of where electrons are, instead of tracking each electron.</p>
+        <p>The calculation guesses a density, computes the forces it creates, solves for a better density and repeats until nothing changes. This is called the <b>self-consistent loop</b>. From the final density we read out band gaps, optical absorption, stiffness, stability and more, before anyone makes the material in a lab.</p>
+        <div class="take"><b>Why it matters:</b> DFT lets researchers screen hundreds of candidate materials on a computer and send only the most promising to the lab.</div>
+      </div>
+      <svg viewBox="0 0 420 380" role="img" aria-label="The self-consistent DFT loop">
+        <defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#566079"/></marker></defs>
+        <g font-family="Red Hat Text, system-ui, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
+          <rect x="110" y="10" width="200" height="44" rx="10" fill="#0b1f4b"/><text x="210" y="37" fill="#fff">Crystal structure</text>
+          <rect x="110" y="84" width="200" height="44" rx="10" fill="#dbe6fb"/><text x="210" y="111" fill="#0b1f4b">Guess electron density</text>
+          <rect x="110" y="158" width="200" height="44" rx="10" fill="#dbe6fb"/><text x="210" y="185" fill="#0b1f4b">Solve Kohn–Sham equations</text>
+          <rect x="110" y="232" width="200" height="44" rx="10" fill="#dbe6fb"/><text x="210" y="259" fill="#0b1f4b">New density: unchanged?</text>
+          <rect x="110" y="320" width="200" height="50" rx="10" fill="#e0115f"/><text x="210" y="342" fill="#fff">Properties</text><text x="210" y="360" fill="#fff" font-weight="500" font-size="12.5">bands · DOS · optics · elastic</text>
+        </g>
+        <g stroke="#566079" stroke-width="2" fill="none">
+          <path d="M210 54 V80" marker-end="url(#ar3)"/><path d="M210 128 V154" marker-end="url(#ar3)"/><path d="M210 202 V228" marker-end="url(#ar3)"/><path d="M210 276 V316" marker-end="url(#ar3)"/>
+          <path d="M310 254 H360 V106 H316" marker-end="url(#ar3)"/>
+        </g>
+        <text class="labm" x="366" y="184">no:</text><text class="labm" x="366" y="200">repeat</text>
+        <text class="labm" x="218" y="302">yes</text>
+      </svg>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-scaps" aria-labelledby="t-scaps" hidden>
+      <div>
+        <h3>Simulating a whole device</h3>
+        <p>DFT tells us about a material. To know how well a full solar cell will work, we model the device layer by layer. Programs such as <b>SCAPS-1D</b> solve the equations that govern charge in a semiconductor: the Poisson equation for the electric field and continuity equations for electrons and holes.</p>
+        <p>We enter each layer's thickness, band gap, doping and defect density, then let the software calculate the current–voltage (J–V) curve. From it come the four numbers every solar cell paper reports: open-circuit voltage (V<sub>oc</sub>), short-circuit current (J<sub>sc</sub>), fill factor (FF) and efficiency (PCE).</p>
+        <p>Changing one input at a time shows which layer limits performance, saving months of trial-and-error in the lab.</p>
+        <div class="take"><b>Rule of thumb:</b> a thicker absorber catches more light, but if it gets thicker than the distance charges can travel, efficiency drops again.</div>
+      </div>
+      <svg viewBox="0 0 420 330" role="img" aria-label="Inputs go into a solver that produces a J-V curve">
+        <g font-family="Red Hat Text, system-ui, sans-serif" font-size="13.5" font-weight="600">
+          <rect x="10" y="10" width="160" height="150" rx="10" fill="#dbe6fb"/>
+          <text x="24" y="36" fill="#0b1f4b" font-weight="700" font-size="14.5">Inputs per layer</text>
+          <text x="24" y="64" fill="#0b1f4b">• Thickness</text><text x="24" y="88" fill="#0b1f4b">• Band gap</text><text x="24" y="112" fill="#0b1f4b">• Doping</text><text x="24" y="136" fill="#0b1f4b">• Defect density</text>
+          <rect x="230" y="10" width="180" height="150" rx="10" fill="#0b1f4b"/>
+          <text x="320" y="56" fill="#fff" text-anchor="middle" font-weight="700" font-size="14.5">Solver</text>
+          <text x="320" y="84" fill="#c9d4f2" text-anchor="middle">Poisson equation</text>
+          <text x="320" y="106" fill="#c9d4f2" text-anchor="middle">+ continuity equations</text>
+          <text x="320" y="128" fill="#c9d4f2" text-anchor="middle">for electrons and holes</text>
+        </g>
+        <path d="M172 85 H224" stroke="#566079" stroke-width="2" marker-end="url(#ar3)"/>
+        <path d="M320 162 V186" stroke="#566079" stroke-width="2" marker-end="url(#ar3)"/>
+        <g transform="translate(70,192)">
+          <line x1="0" y1="110" x2="300" y2="110" stroke="#566079"/><line x1="0" y1="0" x2="0" y2="110" stroke="#566079"/>
+          <path d="M0 20 H150 C 205 20, 228 32, 248 110" fill="none" stroke="#e0115f" stroke-width="3"/>
+          <rect x="0" y="20" width="200" height="54" fill="#e0115f" opacity=".12"/>
+          <circle cx="200" cy="74" r="5" fill="#e0115f"/>
+          <text class="labm" x="210" y="70">max power</text>
+          <text class="labm" x="6" y="14">J<tspan font-size="9" dy="3">sc</tspan></text>
+          <text class="labm" x="236" y="128">V<tspan font-size="9" dy="3">oc</tspan></text>
+          <text class="labm" x="120" y="132">Voltage →</text>
+          <text class="labm" x="-62" y="60">Current</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-dock" aria-labelledby="t-dock" hidden>
+      <div>
+        <h3>Molecular docking and dynamics</h3>
+        <p>Most medicines work by fitting into a pocket on a protein, like a key in a lock. <b>Molecular docking</b> tries thousands of positions and orientations of a small molecule (the ligand) inside the protein's pocket and scores each one. The best score, in kcal/mol, estimates how strongly it binds. More negative is stronger.</p>
+        <p>Docking gives a single snapshot. Real molecules move, so <b>molecular dynamics (MD)</b> lets the protein–ligand complex move in simulated water for many nanoseconds using Newton's laws.</p>
+        <p>If the <b>RMSD</b> (how far atoms drift from their starting positions) levels off and hydrogen bonds hold, the complex is stable and the docking result can be trusted.</p>
+        <div class="take"><b>In practice:</b> docking and MD shortlist drug candidates cheaply before any lab synthesis or testing.</div>
+      </div>
+      <svg viewBox="0 0 420 340" role="img" aria-label="A ligand in a protein pocket, and an RMSD curve that levels off">
+        <path d="M40 40 C 120 0, 260 10, 300 60 C 340 110, 300 140, 250 130 C 215 124, 200 150, 210 175 C 222 205, 300 200, 300 245 C 296 290, 160 300, 90 270 C 20 240, -10 100, 40 40 Z" fill="#dbe6fb"/>
+        <text class="lab" x="70" y="80" style="fill:#0b1f4b">Protein</text>
+        <g stroke="#0b1f4b" stroke-width="2.5" fill="#fff">
+          <polygon points="232,152 248,143 264,152 264,170 248,179 232,170"/>
+          <line x1="264" y1="152" x2="284" y2="141"/><line x1="284" y1="141" x2="302" y2="152"/>
+        </g>
+        <circle cx="302" cy="152" r="5" fill="#e0115f"/>
+        <g stroke="#e0115f" stroke-width="2" stroke-dasharray="3 4"><line x1="232" y1="170" x2="208" y2="186"/><line x1="248" y1="143" x2="240" y2="122"/></g>
+        <text class="lab" x="312" y="150">Ligand</text>
+        <text class="labm" x="312" y="168">H-bonds dashed</text>
+        <g transform="translate(40,300)">
+          <text class="lab" x="0" y="-62">RMSD over time</text>
+          <line x1="0" y1="20" x2="340" y2="20" stroke="#566079"/><line x1="0" y1="-50" x2="0" y2="20" stroke="#566079"/>
+          <path d="M0 18 C 20 -10, 40 -24, 70 -30 S 110 -34, 140 -32 S 180 -36, 210 -33 S 260 -35, 290 -33 S 320 -34, 340 -33" fill="none" stroke="#e0115f" stroke-width="2.5"/>
+          <text class="labm" x="200" y="-42">levels off = stable</text>
+          <text class="labm" x="260" y="36">time (ns)</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="publications">
+  <div class="wrap">
+    <h2>Publications</h2>
+    <p class="lead">Peer-reviewed articles, newest first. The full list with citations is on <a href="https://scholar.google.com/citations?user=LUexkw0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+    <ol class="pubs" id="pubs"></ol>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p class="lead">Questions about a project, a collaboration or a calculation? The fastest way to reach me is WhatsApp.</p>
+    <div class="cgrid">
+      <a class="btn pri" href="https://wa.me/923029352436?text=Hello%20Khalid%2C%20I%20found%20your%20website%20and%20I%27m%20interested%20in%20your%20services." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp<small style="color:#ffe3ee">+92 302 9352436</small></span></a>
+        <a class="btn ghost" href="mailto:khalidriyyaz@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email<small>khalidriyyaz@gmail.com</small></span></a>
+        <a class="btn ghost" href="https://www.fiverr.com/s/EmrWrX0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg><span>Fiverr: DFT gig<small>Calculations and device modeling</small></span></a>
+        <a class="btn ghost" href="https://www.fiverr.com/s/K3wNwX2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg><span>Fiverr: Docking gig<small>Molecular docking and MD</small></span></a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/khalidriaz69" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span>LinkedIn<small>khalidriaz69</small></span></a>
+        <a class="btn ghost" href="https://scholar.google.com/citations?user=LUexkw0AAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span>Google Scholar<small>Papers and citations</small></span></a>
+    </div>
+    <p style="margin-top:22px;color:#b5c2e6;font-size:15px">Based in Sargodha, Pakistan · working with clients worldwide · English and Urdu</p>
+  </div>
+</section>
+
+<footer>© 2026 Khalid Riaz · Computational materials physics</footer>
+
+<a class="wa" href="https://wa.me/923029352436?text=Hello%20Khalid%2C%20I%20found%20your%20website." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pubs=[
+ ["Synergistic interplay of oxygen and nickel vacancies in a g-C₃N₄ QDs-based p–n heterojunction for PMS-activated photo-Fenton-like 4-nitrophenol removal and highly selective photocatalytic CO₂ reduction","U. Farooq, M. E. Khan, A. Zeeshan, M. Awais, K. Riaz, et al.","Separation and Purification Technology (Elsevier)","2026"],
+ ["Numerical investigation of lead-free CsSnBr₃ photodetector with activated carbon-based charge-extraction layer","A. Al-Amri, K. Riaz","Materials Today Communications (Elsevier)","2026"],
+ ["Lead-free Ge–Sn perovskite tandem solar cells: numerical optimization for high efficiency and environmental safety","E. A. Alghamdi, H. N. Yasir, K. Riaz, M. Irfan, et al.","Inorganic Chemistry Communications (Elsevier)","2026"],
+ ["Rational design of a g-C₃N₄ quantum dots-based S-scheme heterojunction with built-in electric field and π–π* transitions for PMS-activated photo-Fenton-like tetracycline hydrochloride removal and piezophotocatalytic CO₂ reduction","U. Farooq, M. E. Khan, A. Zeeshan, K. Riaz, et al.","Environmental Research (Elsevier)","2026"],
+ ["Computational study of new (K,Rb)₂NaErCl₆ scintillating materials: estimation of upper light yield","M. M. Moharam, K. Riaz, A. Ali, S. U. Asif, et al.","Micro and Nanostructures (Elsevier)","2026"],
+ ["Theoretical analysis of highly efficient triple cation mix halide perovskite solar cell","A. Ali, K. Riaz, M. Zulfiqar, M. Arslan, et al.","Optical Materials Express (Optica Publishing Group)","2025"],
+ ["Theoretical analysis of non-fullerene acceptor based bulk heterojunction organic solar cell with copper based hole transport layers","H. N. Yasir, K. Riaz, K. Naseer, M. Zulfiqar, I. Hussain, N. Bano","Chemical Physics Impact (Elsevier)","2025"],
+ ["Search for efficient absorber materials from A₂B binary compounds: a comprehensive computational modeling approach","A. Zulfiqar, K. Riaz, M. Zulfiqar, S. M. H. Qaid, et al.","ACS Applied Electronic Materials","2024"],
+ ["Full solar spectrum energy harvesting with CuInSe₂ based photovoltaic cell: device simulation and impedance spectroscopy analysis","K. Riaz, N. Bano, R. U. Hassan, M. Zulfiqar","Optics Communications (Elsevier)","2024"],
+ ["Highly efficient and thermally stable all-inorganic perovskite solar cells incorporating back surface field layers","","Surfaces and Interfaces","review"],
+ ["Work function-induced electronic configuration and piezoelectric polarization in a g-C₃N₄ QD-based S-scheme heterojunction: PAA-activated photo-Fenton-like dimethyl phthalate removal and piezo-photocatalytic CO₂ methanation","","Chemical Engineering Journal","review"]
+];
+document.getElementById('pubs').innerHTML=pubs.map(([t,a,j,y])=>{
+  const au=esc(a).replace('K. Riaz','<span class="me">K. Riaz</span>');
+  const tail=y==='review'?'<span class="rev">Under review</span>':' · '+esc(y);
+  return `<li><div class="t">${esc(t)}</div><div class="m">${au?au+' · ':''}<i>${esc(j)}</i>${tail}</div></li>`;
+}).join('');
+
+/* tabs */
+const tabs=[...document.querySelectorAll('.tab')];
+const show=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];show(n);n.focus();}})});
+show(tabs[0]);
+
+/* band gap tool */
+const eg=document.getElementById('eg'),off=document.getElementById('off'),cut=document.getElementById('cut'),egv=document.getElementById('egv'),out=document.getElementById('egout');
+const upd=()=>{
+  const E=+eg.value,lam=1240/E,p=Math.max(0,Math.min(100,(lam-300)/10));
+  egv.textContent=E.toFixed(2)+' eV';off.style.left=p+'%';cut.style.left='calc('+p+'% - 1.5px)';
+  let note=lam>=1100?'It also uses much of the near-infrared, which is why low-gap materials suit the bottom cell of a tandem.':lam>=700?'It absorbs all visible light plus some near-infrared, a good range for a single-junction cell.':lam>=500?'It misses the red and infrared part of sunlight, so on its own it wastes a lot of energy, but it suits the top cell of a tandem.':'It absorbs only violet and ultraviolet light. Wide gaps like this are useful for photocatalysis and UV detectors rather than solar cells.';
+  out.innerHTML='Absorbs light shorter than <b>'+Math.round(lam)+' nm</b> (λ = 1240 / E<sub>g</sub>). '+note;
+};
+eg.addEventListener('input',upd);
+document.querySelectorAll('.pre button').forEach(b=>b.addEventListener('click',()=>{eg.value=b.dataset.e;upd();}));
+upd();
+}
+</script>
+</body>
+</html>
